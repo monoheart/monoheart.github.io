@@ -1,0 +1,53 @@
+media:
+  input: public/img
+  output: /img
+
+content:
+  - name: blog
+    label: 文章
+    type: collection
+    path: src/content/blog
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布时间
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: description
+        label: 简介（选填，仅显示在文章列表）
+        type: text
+        required: false
+      - name: draft
+        label: 草稿（勾选后不公开显示）
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: home
+    label: 首页介绍
+    type: file
+    path: src/content/home/index.md
+    fields:
+      - name: title
+        label: 首页标题
+        type: string
+        required: true
+      - name: body
+        label: 自我介绍内容
+        type: rich-text

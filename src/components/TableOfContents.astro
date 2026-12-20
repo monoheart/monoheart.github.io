@@ -1,0 +1,45 @@
+---
+import TableOfContentsHeading from "./TableOfContentsHeading.astro";
+
+const { headings } = Astro.props;
+const toc = buildToc(headings);
+
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+type TocItem = Heading & { subheadings: TocItem[] };
+
+function buildToc(headings: Heading[]) {
+  const toc: TocItem[] = [];
+  const parentHeadings = new Map<number, TocItem>();
+  headings.forEach((h) => {
+    const heading: TocItem = { ...h, subheadings: [] };
+    parentHeadings.set(heading.depth, heading);
+    const parent = parentHeadings.get(heading.depth - 1);
+    if (heading.depth <= 2 || !parent) {
+      toc.push(heading);
+    } else {
+      parent.subheadings.push(heading);
+    }
+  });
+  return toc;
+}
+---
+
+<details
+  open
+  class="animate group rounded-lg border border-black/15 dark:border-white/20"
+>
+  <summary
+    class="cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors group-open:bg-black/5 hover:bg-black/5 dark:group-open:bg-white/5 hover:dark:bg-white/5"
+    >目录</summary
+  >
+  <nav>
+    <ul class="py-3">
+      {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+    </ul>
+  </nav>
+</details>

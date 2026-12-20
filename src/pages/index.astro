@@ -1,0 +1,58 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import { SITE, HOME } from "@consts";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { getCollection, render } from "astro:content";
+
+const blog = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+
+const homeEntries = await getCollection("home");
+const homeEntry = homeEntries[0];
+const HomeContent = homeEntry ? (await render(homeEntry)).Content : null;
+---
+
+<Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <aside data-pagefind-ignore>
+      <div class="space-y-14">
+        <section class="space-y-4">
+          <h1 class="text-2xl font-semibold text-black dark:text-white">
+            {homeEntry?.data.title || "存档处"}
+          </h1>
+          {
+            HomeContent && (
+              <article>
+                <HomeContent />
+              </article>
+            )
+          }
+        </section>
+
+        <section class="animate space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-y-2">
+            <h2 class="font-semibold text-black dark:text-white">文章列表</h2>
+            <Link href="/blog">按年份归档</Link>
+          </div>
+          {
+            blog.length > 0 ? (
+              <ul class="not-prose flex flex-col gap-4">
+                {blog.map((post) => (
+                  <li>
+                    <ArrowCard entry={post} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="text-sm text-black/50 dark:text-white/50">暂无文章</p>
+            )
+          }
+        </section>
+      </div>
+    </aside>
+  </Container>
+</Layout>
