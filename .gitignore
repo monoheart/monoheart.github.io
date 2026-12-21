@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# obsidian local settings
+.obsidian/
+src/content/.obsidian/
+
 # macOS-specific files
 .DS_Store
 
