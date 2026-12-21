@@ -69,8 +69,9 @@
 
   article {
     @apply prose prose-neutral max-w-full dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-    @apply prose-headings:font-semibold;
+    @apply prose-headings:font-bold;
     @apply prose-headings:text-black dark:prose-headings:text-white;
+    @apply prose-strong:font-bold prose-strong:text-black dark:prose-strong:text-white;
   }
 }
 
